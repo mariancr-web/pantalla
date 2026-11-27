@@ -2,19 +2,47 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pantalla · mariancr</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1E293B">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Pantalla de clase · MARIANCR</title>
+<meta name="description" content="Pantalla para proyectar en clase: temporizador, semáforo, ruido, alumno al azar, grupos, dados, QR e instrucciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://marca.mariancr.es/mariancr.css">
+<link rel="stylesheet" href="pantalla.css">
+<link rel="icon" href="https://marca.mariancr.es/logo/simbolo/mcr_general.svg" type="image/svg+xml">
 </head>
 <body class="mcr mcr-app curso-general">
-<header class="mcr-barra"><a class="mcr-barra__marca" href="https://mariancr.es/"><img src="/img/logo-negativo.svg" alt="mariancr"></a></header>
-<main class="mcr-contenedor" style="padding:4rem 1rem;text-align:center">
-  <h1>Pantalla</h1>
-  <p>Pantalla de clase para proyectar. Próximamente.</p>
+<main id="tablero" class="tablero" aria-label="Pantalla de clase">
+  <div class="marca-esquina" id="marcaEsquina">
+    <img src="https://marca.mariancr.es/logo/horizontal/mcr_horizontal_negativo.svg" alt="MARIANCR" class="marca-neg">
+    <img src="https://marca.mariancr.es/logo/horizontal/mcr_horizontal_general.svg" alt="MARIANCR" class="marca-pos">
+    <span class="marca-clase" id="marcaClase"></span>
+  </div>
+  <div id="capa" class="capa"></div>
+  <div id="bienvenida" class="bienvenida" hidden>
+    <p class="mcr-etiqueta">Pantalla de clase</p>
+    <h1>Añade herramientas desde la barra de abajo</h1>
+    <p>Arrástralas por la cabecera y cambia su tamaño por la esquina. Todo se guarda solo en este ordenador.</p>
+  </div>
 </main>
+
+<nav class="dock" id="dock" aria-label="Herramientas">
+  <div class="dock__grupo" id="dockWidgets"></div>
+  <span class="dock__sep"></span>
+  <div class="dock__grupo">
+    <button class="dock__btn" data-accion="clases" title="Mis clases (listas de alumnos)"><span class="ico" data-ico="clases"></span><span>Clases</span></button>
+    <button class="dock__btn" data-accion="fondo" title="Fondo"><span class="ico" data-ico="fondo"></span><span>Fondo</span></button>
+    <button class="dock__btn" data-accion="escenas" title="Guardar o abrir una pantalla"><span class="ico" data-ico="escenas"></span><span>Pantallas</span></button>
+    <button class="dock__btn" data-accion="sonido" title="Sonido"><span class="ico" data-ico="sonido"></span><span>Sonido</span></button>
+    <button class="dock__btn" data-accion="completa" title="Pantalla completa (F)"><span class="ico" data-ico="completa"></span><span>Completa</span></button>
+  </div>
+</nav>
+<button class="dock-mostrar" id="dockMostrar" title="Mostrar la barra" hidden>▴</button>
+
+<dialog id="dlg" class="dlg"></dialog>
+
+<script src="qrcode.js"></script>
+<script src="pantalla.js"></script>
 </body>
 </html>
